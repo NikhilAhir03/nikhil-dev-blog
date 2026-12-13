@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { publishedSorted } from '../../lib/site';
+
+const posts = publishedSorted(await getCollection('blog'), import.meta.env.DEV);
+---
+
+<Base title="Writing" description="Every post, newest first.">
+  <h1>Writing</h1>
+  <PostList posts={posts} />
+</Base>

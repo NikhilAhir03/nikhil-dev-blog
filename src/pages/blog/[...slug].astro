@@ -1,0 +1,60 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, publishedSorted, readingTime, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = publishedSorted(await getCollection('blog'), import.meta.env.DEV);
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  newer?: CollectionEntry<'blog'>;
+  older?: CollectionEntry<'blog'>;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const project = post.data.project ? await getEntry(post.data.project) : undefined;
+const toc = headings.filter((h) => h.depth === 2);
+---
+
+<Base title={post.data.title} description={post.data.description} type="article">
+  <article class="post">
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        {post.data.updatedDate && <>{' · '}updated <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time></>}
+        {' · '}{readingTime(post.body ?? '')} min read
+      </p>
+      {post.data.tags.length > 0 && <p class="tags">{post.data.tags.map((t) => <a href={url(`/tags/${t}/`)}>#{t}</a>)}</p>}
+      {
+        project && (
+          <p class="project-link">
+            Project: <a href={url(`/projects/#${project.id}`)}>{project.data.name}</a> · <a href={project.data.repo}>code on GitHub</a>
+          </p>
+        )
+      }
+    </header>
+    {
+      toc.length > 2 && (
+        <nav class="toc" aria-label="On this page">
+          <strong>On this page</strong>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )
+    }
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <nav class="pager" aria-label="More posts">
+    {older ? <a href={url(`/blog/${older.id}/`)}>← {older.data.title}</a> : <span />}
+    {newer && <a href={url(`/blog/${newer.id}/`)}>{newer.data.title} →</a>}
+  </nav>
+</Base>

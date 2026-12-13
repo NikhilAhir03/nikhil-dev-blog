@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  posts?: CollectionEntry<'blog'>[];
+}
+const { project, posts = [] } = Astro.props;
+const { name, tagline, repo, stack, highlights } = project.data;
+---
+
+<article class="card project" id={project.id}>
+  <h3>{name}</h3>
+  <p class="tagline">{tagline}</p>
+  <ul class="stack" aria-label="Stack">{stack.map((s) => <li>{s}</li>)}</ul>
+  <ul class="highlights">{highlights.map((h) => <li>{h}</li>)}</ul>
+  <p class="links">
+    <a href={repo}>Code on GitHub</a>
+    {posts.map((p) => <a href={url(`/blog/${p.id}/`)}>Read: {p.data.title}</a>)}
+  </p>
+</article>

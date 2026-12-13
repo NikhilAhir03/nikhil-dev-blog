@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { publishedSorted, SITE, url } from '../lib/site';
+
+const posts = publishedSorted(await getCollection('blog'), import.meta.env.DEV);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base>
+  <section class="hero">
+    <h1>Hi, I'm Nikhil.</h1>
+    <p class="lead">
+      I build full-stack web apps with Node.js, NestJS, Laravel and React, and lately AI apps that work with your own documents.
+      This is where I write up how they're built: the design decisions, the tests that prove them, and the bugs I hit.
+    </p>
+    <p><a class="button" href={url('/projects/')}>See the projects</a> <a href={SITE.github}>GitHub →</a></p>
+  </section>
+
+  <section>
+    <h2>Latest writing</h2>
+    <PostList posts={posts.slice(0, 4)} />
+    {posts.length > 4 && <p><a href={url('/blog/')}>All {posts.length} posts →</a></p>}
+  </section>
+
+  <section>
+    <h2>Featured projects</h2>
+    <div class="grid">
+      {projects.slice(0, 4).map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+</Base>
