@@ -4,7 +4,13 @@
     "name": "DocMind",
     "tagline": "Ask questions about your documents and get answers that cite their sources.",
     "repo": "https://github.com/NikhilAhir03/docmind-rag",
-    "stack": ["Laravel", "NestJS", "React", "Postgres + pgvector", "Docker"],
+    "stack": [
+      "Laravel",
+      "NestJS",
+      "React",
+      "Postgres + pgvector",
+      "Docker"
+    ],
     "highlights": [
       "Upload, extract, chunk, embed and search documents; streamed answers with citations",
       "Pluggable model providers (Ollama, OpenAI-compatible, Anthropic-compatible), each checked in CI",
@@ -17,7 +23,12 @@
     "name": "StayNest",
     "tagline": "A hotel booking API that cannot double-book a room, even under concurrent requests.",
     "repo": "https://github.com/NikhilAhir03/staynest-api",
-    "stack": ["NestJS", "PostgreSQL", "Swagger", "Docker"],
+    "stack": [
+      "NestJS",
+      "PostgreSQL",
+      "Swagger",
+      "Docker"
+    ],
     "highlights": [
       "A Postgres exclusion constraint on date ranges makes overlaps impossible",
       "Idempotency keys and retries on conflicts",
@@ -30,7 +41,12 @@
     "name": "ThreadCart",
     "tagline": "A T-shirt store with a checkout that never oversells.",
     "repo": "https://github.com/NikhilAhir03/threadcart-store",
-    "stack": ["Fastify", "PostgreSQL", "React", "Docker"],
+    "stack": [
+      "Fastify",
+      "PostgreSQL",
+      "React",
+      "Docker"
+    ],
     "highlights": [
       "Stock is reserved with conditional updates in a fixed order, so there are no deadlocks",
       "Orders keep a snapshot of prices; a declined payment rolls everything back",
@@ -43,7 +59,12 @@
     "name": "Chirp",
     "tagline": "A real-time microblog: posts, likes and follows show up live.",
     "repo": "https://github.com/NikhilAhir03/chirp-realtime",
-    "stack": ["Express", "Socket.io", "MongoDB", "React"],
+    "stack": [
+      "Express",
+      "Socket.io",
+      "MongoDB",
+      "React"
+    ],
     "highlights": [
       "Live timelines over Socket.io rooms",
       "Cursor pagination and Unicode-aware hashtags and mentions",
@@ -56,7 +77,12 @@
     "name": "Inkwell",
     "tagline": "A multi-author blog platform with a Markdown editor, comments and RSS.",
     "repo": "https://github.com/NikhilAhir03/inkwell-blog",
-    "stack": ["NestJS", "MongoDB", "React", "Caddy"],
+    "stack": [
+      "NestJS",
+      "MongoDB",
+      "React",
+      "Caddy"
+    ],
     "highlights": [
       "Markdown rendered on the server and sanitised before storage",
       "Drafts, publishing, tags, comments and an RSS feed",
@@ -69,12 +95,87 @@
     "name": "Shelfie",
     "tagline": "A reading tracker with shelves, progress, ratings and a yearly goal.",
     "repo": "https://github.com/NikhilAhir03/shelfie-reading-tracker",
-    "stack": ["Express", "SQLite (node:sqlite)", "React", "Open Library"],
+    "stack": [
+      "Express",
+      "SQLite (node:sqlite)",
+      "React",
+      "Open Library"
+    ],
     "highlights": [
       "Book search through the Open Library API, behind a swappable source",
       "Goal pace: ahead, on track or behind, compared with where you should be today",
       "One container, no database server"
     ],
     "order": 6
+  },
+  {
+    "id": "taskmaster",
+    "name": "Taskmaster",
+    "tagline": "A team task manager with a drag-and-drop Kanban board.",
+    "repo": "https://github.com/NikhilAhir03/taskmaster-board",
+    "stack": [
+      "Express",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "React",
+      "Playwright"
+    ],
+    "highlights": [
+      "Fractional-index ordering: one row written per card move",
+      "Optimistic locking returns 409 with the latest task instead of overwriting",
+      "Filters, comments, activity log and end-to-end tests of drag and drop"
+    ],
+    "order": 7
+  },
+  {
+    "id": "gatherly",
+    "name": "Gatherly",
+    "tagline": "An event management API with capacity, waitlists and reliable emails.",
+    "repo": "https://github.com/NikhilAhir03/gatherly-events-api",
+    "stack": [
+      "Express",
+      "PostgreSQL",
+      "Nodemailer",
+      "Docker"
+    ],
+    "highlights": [
+      "Row lock prevents overbooking: 30 parallel sign-ups for 10 places",
+      "Waitlist with automatic promotion; transactional email outbox",
+      "Calendar invites that update, check-in codes, CSV export safe from formula injection"
+    ],
+    "order": 8
+  },
+  {
+    "id": "newsdesk",
+    "name": "Newsdesk",
+    "tagline": "A news aggregator API: RSS and Atom feeds, search and personal preferences.",
+    "repo": "https://github.com/NikhilAhir03/newsdesk-aggregator",
+    "stack": [
+      "Fastify",
+      "PostgreSQL full-text search",
+      "RSS / Atom"
+    ],
+    "highlights": [
+      "Conditional GET, timeouts, size limits and back-off for failing feeds",
+      "Canonical URLs remove tracking parameters so duplicates are stored once",
+      "Search with stemming, phrases and safe highlights; CI fetches the real feeds"
+    ],
+    "order": 9
+  },
+  {
+    "id": "parking-lot",
+    "name": "Parking lot LLD",
+    "tagline": "A low-level design of a multi-level parking lot, carried through to tested code.",
+    "repo": "https://github.com/NikhilAhir03/parking-lot-lld",
+    "stack": [
+      "TypeScript",
+      "Design patterns"
+    ],
+    "highlights": [
+      "Strategy pattern for allocation and pricing; Observer for display boards",
+      "Payment before release, lost tickets, EV chargers, maintenance",
+      "Class and sequence diagrams; a random 2,000-step day checks every invariant"
+    ],
+    "order": 10
   }
 ]
