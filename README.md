@@ -6,7 +6,7 @@ My developer blog and portfolio: write-ups of the projects I build, the design d
 them, and the bugs I hit. Built with [Astro](https://astro.build); it ships static HTML and CSS
 with no client-side JavaScript.
 
-**Live at:** https://nikhilahir03.github.io/nikhil-dev-blog/ (once GitHub Pages is enabled, see below)
+**Live at:** https://nikhilahir03.github.io/nikhil-dev-blog/
 
 ## What's inside
 
@@ -46,8 +46,8 @@ draft: true           # visible in `npm run dev` only
 
 ## Deploying
 
-`.github/workflows/site.yml` builds every push and deploys `main` to GitHub Pages. Enable it once in
-**Settings → Pages → Build and deployment → Source: GitHub Actions**, then re-run the workflow.
+`.github/workflows/site.yml` builds every push and deploys `main` to GitHub Pages
+(**Settings → Pages → Source: GitHub Actions**).
 
 To host elsewhere (Netlify, Cloudflare Pages, a custom domain), build with
 `SITE_URL=https://example.com BASE_PATH=/ npm run build` and serve `dist/`.
